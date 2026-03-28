@@ -1,0 +1,187 @@
+/* ============================= */
+/* Reset & Base Styles */
+/* ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+body.dark {
+  background: #121212;
+  color: #fff;
+}
+
+/* ============================= */
+/* Header */
+/* ============================= */
+.header {
+  background: #25D366;
+  padding: 15px;
+  color: white;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-img {
+  width: 40px;
+  vertical-align: middle;
+}
+
+/* ============================= */
+/* Sections */
+/* ============================= */
+.tool-section {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+body.dark .tool-section {
+  background: #1e1e1e;
+}
+
+/* ============================= */
+/* Inputs */
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #25D366;
+  box-shadow: 0 0 5px rgba(37, 211, 102, 0.8);
+  outline: none;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+/* ============================= */
+/* Buttons */
+button {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: opacity 0.3s, background 0.3s;
+  width: 100%;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Copy Buttons */
+.copy-btn {
+  margin-top: 5px;
+  background: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.3s;
+}
+
+.copy-btn:hover {
+  background: #555;
+}
+
+/* ============================= */
+/* History Panel */
+#historyPanel {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#historyPanel div {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s, transform 0.5s, background 0.3s;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+#historyPanel div.new-entry {
+  opacity: 1;
+  transform: translateY(0);
+  background: #e0ffe0;
+}
+
+/* ============================= */
+/* Toast Notification */
+#toast {
+  visibility: hidden;
+  min-width: 200px;
+  background: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 12px;
+  position: fixed;
+  z-index: 999;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s, bottom 0.3s;
+}
+
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 50px;
+}
+
+/* Success / Warning / Error Toasts */
+#toast.success { background: #4caf50; }
+#toast.warning { background: #ff9800; }
+#toast.error { background: #f44336; }
+
+/* ============================= */
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+/* ============================= */
+/* Responsive */
+@media (max-width: 600px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  button {
+    font-size: 14px;
+  }
+}

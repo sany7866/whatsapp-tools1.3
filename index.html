@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25D366">
+  <title>WA Tools - WhatsApp Tools</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" sizes="192x192" href="icon-192.png">
+  <link rel="icon" sizes="512x512" href="icon-512.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Google AdSense Banner -->
+  <div style="text-align:center; margin:10px 0;">
+    <!-- Replace 'data-ad-slot' with your ad slot ID -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-7458301823840085"
+         data-ad-slot="1234567890"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="icon-192.png" class="logo-img" alt="WhatsApp Logo">
+      <h1>WA Tools</h1>
+    </div>
+    <button onclick="toggleDark()">🌙</button>
+  </header>
+
+  <main>
+
+    <!-- 📩 Messaging Tools -->
+    <section class="tool-section">
+      <h2>📩 Messaging Tools</h2>
+
+      <!-- Direct Message -->
+      <form id="waForm">
+        <input type="tel" id="phone" placeholder="+923XXXXXXXXX" required>
+        <textarea id="message" placeholder="Message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <!-- Bulk Tool -->
+      <div style="margin-top:15px;">
+        <textarea id="bulkNumbers" placeholder="Numbers (comma separated)"></textarea>
+        <textarea id="bulkMessage" placeholder="Message"></textarea>
+        <button onclick="generateBulk()">Generate Bulk Links</button>
+        <div id="bulkResult" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 🔗 Link & Generator Tools -->
+    <section class="tool-section">
+      <h2>🔗 Link & Generator Tools</h2>
+
+      <!-- Link Generator -->
+      <div style="margin-top:15px;">
+        <h3>🔗 Link Generator</h3>
+        <input type="text" id="linkPhone" placeholder="Enter phone number">
+        <input type="text" id="linkMessage" placeholder="Enter message">
+        <button onclick="generateLink()">Generate Link</button>
+        <div id="linkResult" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- QR Tool -->
+      <div style="margin-top:15px;">
+        <h3>📱 QR Generator</h3>
+        <input type="text" id="qrPhone" placeholder="Phone">
+        <input type="text" id="qrMessage" placeholder="Message">
+        <button onclick="generateQR()">Generate QR</button>
+        <div id="qrResult" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 📊 Utility -->
+    <section class="tool-section">
+      <h2>📊 Utility</h2>
+      <input type="text" id="formatInput" placeholder="Enter number">
+      <button onclick="formatNumber()">Format Number</button>
+      <div id="formatResult" style="margin-top:5px;"></div>
+    </section>
+
+    <!-- Output -->
+    <section class="tool-section">
+      <h2>Output</h2>
+      <div id="toolOutput"></div>
+    </section>
+
+    <!-- History Panel -->
+    <section class="tool-section">
+      <h2>📜 History</h2>
+      <div id="historyPanel">
+        <p>No history yet.</p>
+      </div>
+      <button onclick="clearHistory()">Clear History</button>
+    </section>
+
+  </main>
+
+  <!-- Bottom Google AdSense Banner -->
+  <div style="text-align:center; margin:10px 0;">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-7458301823840085"
+         data-ad-slot="0987654321"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <footer>
+    <p>© 2026 WA Tools</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js');
+    }
+  </script>
+
+  <!-- Google AdSense Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+</body>
+</html>
